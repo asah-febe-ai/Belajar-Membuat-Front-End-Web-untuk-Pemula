@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./main.js"></script>
+
+    <style>
+      body {
+        font-family: 'Source Sans Pro', sans-serif;
+      }
+
+      img[alt="logo buku"] {
+        width: 40px;
+        height: 40px;
+      }
+
+      img[alt="ikon cari"] {
+        width: 20px;
+        height: 20px;
+        vertical-align: middle; 
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-wrapper">
+        <img src="./assets/images/book.svg" alt="logo buku" />
+        <h1>Bookshelf App</h1>
+      </div>
+      <!-- Dark mode toggle -->
+      <button class="dark-toggle" aria-label="Toggle Dark Mode">
+        <span>Theme</span> 🌙
+      </button>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <h2>Formulir Tambah Buku</h2>
+        <form id="bookForm" data-testid="bookForm">
+          <div>
+            <label for="bookFormTitle">Judul Buku</label>
+            <input
+              id="bookFormTitle"
+              type="text"
+              required
+              data-testid="bookFormTitleInput"
+            />
+          </div>
+          <div>
+            <label for="bookFormAuthor">Nama Penulis</label>
+            <input
+              id="bookFormAuthor"
+              type="text"
+              required
+              data-testid="bookFormAuthorInput"
+            />
+          </div>
+          <div>
+            <label for="bookFormYear">Tahun Terbit</label>
+            <input
+              id="bookFormYear"
+              type="number"
+              required
+              data-testid="bookFormYearInput"
+            />
+          </div>
+          <div class="checkbox-container">
+            <label for="bookFormIsComplete">Selesai Dibaca?</label>
+            <input
+              id="bookFormIsComplete"
+              type="checkbox"
+              data-testid="bookFormIsCompleteCheckbox"
+            />
+          </div>
+          <button
+            id="bookFormSubmit"
+            type="submit"
+            class="button-primary button-full"
+            data-testid="bookFormSubmitButton"
+          >
+            Simpan Buku ke Rak
+          </button>
+        </form>
+      </section>
+
+      <section class="edit-section hidden">
+        <div class="edit-container">
+          <h2>Edit Buku</h2>
+          <form id="bookEditForm" data-testid="bookEditForm">
+            <div>
+              <label for="bookEditFormTitle">Judul Buku</label>
+              <input
+                id="bookEditFormTitle"
+                type="text"
+                required
+                data-testid="bookEditFormTitleInput"
+              />
+            </div>
+            <div>
+              <label for="bookEditFormAuthor">Nama Penulis</label>
+              <input
+                id="bookEditFormAuthor"
+                type="text"
+                required
+                data-testid="bookEditFormAuthorInput"
+              />
+            </div>
+            <div>
+              <label for="bookEditFormYear">Tahun Terbit</label>
+              <input
+                id="bookEditFormYear"
+                type="number"
+                required
+                data-testid="bookEditFormYearInput"
+              />
+            </div>
+            <div class="checkbox-container">
+              <label for="bookEditFormIsComplete">Selesai Dibaca?</label>
+              <input
+                id="bookEditFormIsComplete"
+                type="checkbox"
+                data-testid="bookEditFormIsCompleteCheckbox"
+              />
+            </div>
+            <div class="button-row">
+              <button
+                id="bookEditFormSubmit"
+                type="submit"
+                class="button-primary button-full"
+                data-testid="bookEditFormSubmitButton"
+              >
+                Simpan Perubahan
+              </button>
+              <button type="button" id="cancelEditButton" class="button-delete">
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="search-section">
+        <h2>Pencarian Buku</h2>
+        <form id="searchBook" data-testid="searchBookForm">
+          <label for="searchBookTitle">Judul Buku</label>
+          <div class="search-input-container">
+            <input
+              id="searchBookTitle"
+              type="text"
+              data-testid="searchBookFormTitleInput"
+            />
+            <button
+              id="searchSubmit"
+              type="submit"
+              class="button-primary button-search"
+              data-testid="searchBookFormSubmitButton"
+            >
+              <img src="./assets/images/search.svg" alt="ikon cari" />
+              Cari
+            </button>
+          </div>
+        </form>
+        <div class="book-card-container" id="searchBookList"></div>
+      </section>
+
+      <section>
+        <h2>Rak Belum Dibaca</h2>
+        <div
+          id="incompleteBookList"
+          class="book-card-container"
+          data-testid="incompleteBookList"
+        >
+        </div>
+      </section>
+
+      <section>
+        <h2>Rak Selesai Dibaca</h2>
+        <div
+          id="completeBookList"
+          class="book-card-container"
+          data-testid="completeBookList"
+        >
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-container"></div>
+  </body>
+</html>
